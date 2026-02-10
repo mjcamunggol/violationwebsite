@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IIST Discipline Office - Violation Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Pattern -->
+    <div class="bg-pattern"></div>
+    
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="school-logo"></div>
+                <h1>IIST Discipline Office</h1>
+                <p>Violation Management System</p>
+            </div>
+            <div class="login-body">
+                <div id="loginAlert" class="alert alert-error hidden"></div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" class="form-control" placeholder="Enter your username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        Sign In
+                    </button>
+                </form>
+            </div>
+            <div class="login-footer">
+                Imus Institute of Science and Technology © 2017
+            </div>
+        </div>
+    </div>
+    
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="dashboard">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="navbar-brand">
+                    <div class="brand-icon"></div>
+                    <div>
+                        <div>IIST Discipline Office</div>
+                        <div style="font-size: 12px; font-weight: 400; opacity: 0.8;">Student Portal</div>
+                    </div>
+                </div>
+                <div class="navbar-user">
+                    <div class="user-info">
+                        <div class="user-name" id="studentName">Juan Dela Cruz</div>
+                        <div class="user-role">Grade 10 Einstein</div>
+                    </div>
+                    <button class="btn btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="page-header">
+                <h1>My Dashboard</h1>
+                <p>View your violation records and notifications</p>
+            </div>
+            
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Total Violations</span>
+                        <div class="stat-icon">📋</div>
+                    </div>
+                    <div class="stat-value" id="studentTotalViolations">0</div>
+                </div>
+                <div class="stat-card accent">
+                    <div class="stat-header">
+                        <span class="stat-title">Major Offenses</span>
+                        <div class="stat-icon">⚠️</div>
+                    </div>
+                    <div class="stat-value" id="studentMajorViolations">0</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-header">
+                        <span class="stat-title">Pending Appeals</span>
+                        <div class="stat-icon">⏳</div>
+                    </div>
+                    <div class="stat-value" id="studentPendingAppeals">0</div>
+                </div>
+            </div>
+            
+            <!-- Notifications -->
+            <div id="studentNotifications" class="notification-panel hidden">
+                <div class="notification-header">
+                    <div class="notification-icon">🔔</div>
+                    <div class="notification-title">Urgent Notifications</div>
+                </div>
+                <div id="notificationList"></div>
+            </div>
+            
+            <!-- My Violations -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">My Violations</h2>
+                    <button class="btn btn-primary btn-sm" onclick="openAppealModal()">📝 Submit Appeal</button>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table id="studentViolationsTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Violation Type</th>
+                                    <th>Description</th>
+                                    <th>Severity</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentViolationsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- My Appeals -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">My Appeals</h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table id="studentAppealsTable">
+                            <thead>
+                                <tr>
+                                    <th>Date Submitted</th>
+                                    <th>Violation</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentAppealsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Officer Dashboard -->
+    <div id="officerDashboard" class="dashboard">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="navbar-brand">
+                    <div class="brand-icon">II</div>
+                    <div>
+                        <div>IIST Discipline Office</div>
+                        <div style="font-size: 12px; font-weight: 400; opacity: 0.8;">Officer Portal</div>
+                    </div>
+                </div>
+                <div class="navbar-user">
+                    <div class="user-info">
+                        <div class="user-name" id="officerName">Maria Santos</div>
+                        <div class="user-role">Discipline Officer</div>
+                    </div>
+                    <button class="btn btn-logout" onclick="logout()">🚪 Logout</button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="page-header">
+                <h1>Officer Dashboard</h1>
+                <p>Manage student violations and appeals</p>
+            </div>
+            
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Total Violations</span>
+                        <div class="stat-icon">📋</div>
+                    </div>
+                    <div class="stat-value" id="officerTotalViolations">0</div>
+                </div>
+                <div class="stat-card accent">
+                    <div class="stat-header">
+                        <span class="stat-title">Major Offenses</span>
+                        <div class="stat-icon">⚠️</div>
+                    </div>
+                    <div class="stat-value" id="officerMajorViolations">0</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-header">
+                        <span class="stat-title">Pending Appeals</span>
+                        <div class="stat-icon">⏳</div>
+                    </div>
+                    <div class="stat-value" id="officerPendingAppeals">0</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-header">
+                        <span class="stat-title">Active Students</span>
+                        <div class="stat-icon">👥</div>
+                    </div>
+                    <div class="stat-value" id="activeStudents">0</div>
+                </div>
+            </div>
+            
+            <!-- Actions -->
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Quick Actions</h2>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-primary" style="width: 100%; margin-bottom: 12px;" onclick="openAddViolationModal()">
+                            ➕ Add New Violation
+                        </button>
+                        <button class="btn btn-warning" style="width: 100%;" onclick="openNotificationModal()">
+                            📢 Send Notification
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <div class="filter-grid">
+                    <div class="form-group">
+                        <label>Search Student</label>
+                        <input type="text" id="searchStudent" class="form-control" placeholder="Name or ID..." onkeyup="filterViolations()">
+                    </div>
+                    <div class="form-group">
+                        <label>Severity</label>
+                        <select id="filterSeverity" class="form-control" onchange="filterViolations()">
+                            <option value="">All Severities</option>
+                            <option value="Minor">Minor</option>
+                            <option value="Major">Major</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="filterStatus" class="form-control" onchange="filterViolations()">
+                            <option value="">All Statuses</option>
+                            <option value="Active">Active</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- All Violations -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">All Violations</h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table id="officerViolationsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Student</th>
+                                    <th>Date</th>
+                                    <th>Violation</th>
+                                    <th>Severity</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="officerViolationsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Appeals Management -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Appeals Management</h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table id="officerAppealsTable">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Violation</th>
+                                    <th>Date</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="officerAppealsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Submit Appeal Modal -->
+    <div id="appealModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Submit Appeal</h3>
+                <button class="modal-close" onclick="closeAppealModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="appealForm">
+                    <div class="form-group">
+                        <label>Select Violation</label>
+                        <select id="appealViolationId" class="form-control" required>
+                            <option value="">Choose a violation...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Reason for Appeal</label>
+                        <textarea id="appealReason" class="form-control" placeholder="Explain why you are appealing this violation..." required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAppealModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="submitAppeal()">Submit Appeal</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add Violation Modal -->
+    <div id="addViolationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Violation</h3>
+                <button class="modal-close" onclick="closeAddViolationModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="addViolationForm">
+                    <div class="form-group">
+                        <label>Student ID</label>
+                        <input type="text" id="newViolationStudentId" class="form-control" value="STU001" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Violation Type</label>
+                            <input type="text" id="newViolationType" class="form-control" placeholder="e.g., Tardiness" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Severity</label>
+                            <select id="newViolationSeverity" class="form-control" required>
+                                <option value="Minor">Minor</option>
+                                <option value="Major">Major</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="newViolationDescription" class="form-control" placeholder="Describe the violation..." required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAddViolationModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="addViolation()">Add Violation</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Edit Violation Modal -->
+    <div id="editViolationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Violation</h3>
+                <button class="modal-close" onclick="closeEditViolationModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="editViolationForm">
+                    <input type="hidden" id="editViolationId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Violation Type</label>
+                            <input type="text" id="editViolationType" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Severity</label>
+                            <select id="editViolationSeverity" class="form-control" required>
+                                <option value="Minor">Minor</option>
+                                <option value="Major">Major</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="editViolationDescription" class="form-control" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="editViolationStatus" class="form-control" required>
+                            <option value="Active">Active</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeEditViolationModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="updateViolation()">Update Violation</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Send Notification Modal -->
+    <div id="notificationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Send Notification</h3>
+                <button class="modal-close" onclick="closeNotificationModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="notificationForm">
+                    <div class="form-group">
+                        <label>Student ID</label>
+                        <input type="text" id="notificationStudentId" class="form-control" placeholder="e.g., STU001" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea id="notificationMessage" class="form-control" placeholder="Enter notification message..." required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeNotificationModal()">Cancel</button>
+                <button class="btn btn-warning" onclick="sendNotification()">Send Notification</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
